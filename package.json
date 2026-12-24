@@ -1,0 +1,19 @@
+{
+  "scripts": {
+    "git": "git add . && git commit -am",
+    "git:rename": "git mv PickUp.java Pickup.java #推荐此方法",
+    "git:rename:all": "git rm -r --cached . && git add . && git commit -m \"FixFilenameCasing\" && git push --force",
+    "git:ignore:case": "git config core.ignorecase false",
+    "format": "mvn spotless:apply",
+    "format:check": "mvn spotless:check",
+    "format:test": "mvn test-compile",
+    "clean:m2": "node -e \"const fs=require('fs'),p=require('path'),h=require('os').homedir();['cn/richlee/jrdp','cn/jrdp'].forEach(d=>fs.rmSync(p.join(h,'.m2/repository',d),{recursive:true,force:true}))\"",
+    "clean": "npm run clean:m2 && mvn clean",
+    "build": "mvn clean install -T 1C -Dmaven.test.skip=true -Dfile.encoding=UTF-8",
+    "dev": "node script/shell/run-with-env.js .env.dev java -jar jrdp-socket/target/jrdp-socket.jar --spring.profiles.active=dev",
+    "dev:jrebel": "node script/shell/run-with-env.js .env.dev --jrebel java -jar jrdp-socket/target/jrdp-socket.jar --spring.profiles.active=dev",
+    "prod": "node script/shell/run-with-env.js .env.prod java -jar jrdp-socket/target/jrdp-socket.jar --spring.profiles.active=prod",
+    "copy:dev": "bash script/shell/copy.sh --act=copy --branch=dev",
+    "copy:prod": "bash script/shell/copy.sh --act=copy"
+  }
+}

@@ -1,0 +1,10 @@
+target/
+.flattened-pom.xml
+*.iml
+.idea/
+.vscode/
+*.log
+.DS_Store
+.env
+.env.*
+!.env.*.example
