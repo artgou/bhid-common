@@ -5,18 +5,19 @@ package cn.richlee.bhid.common.topic;
  */
 public final class BhidProtocolConst {
 
-    private BhidProtocolConst() {}
+    private BhidProtocolConst() {
+    }
 
     /** EMQX 主题根前缀 */
     public static final String TOPIC_PREFIX = "bhid";
 
-    /** JT808 协议段 */
+    /** RTK工牌协议段 */
     public static final String PROTOCOL_JT808 = "jt808";
 
-    /** 博湖协议段 */
+    /** 博湖自研设备协议段 */
     public static final String PROTOCOL_BOHU = "bohu";
 
-    /** Petour 协议段 */
+    /** Petour 手表协议段 */
     public static final String PROTOCOL_PETOUR = "petour";
 
     /** 直连 MQTT 协议段 */

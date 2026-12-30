@@ -10,6 +10,7 @@ import java.util.Optional;
  * <li>同步回执主题：{@code bhid/{tenantCode}/reply/{productKey}/{deviceSn}/{requestId}}</li>
  * <li>Hub ➔ Socket 系统广播主题：{@code bhid/$sys/socket/event}</li>
  * </ul>
+ * 
  */
 public record BhidMqttTopic(
         String tenantCode, Direction direction, String productKey, String deviceSn, String requestId) {
@@ -22,12 +23,18 @@ public record BhidMqttTopic(
     /** Hub 向所有 Socket 节点广播设备路由变更 / 踢下线 / 参数刷新事件的系统主题 */
     public static final String SYS_SOCKET_EVENT = "bhid/$sys/socket/event";
 
+    /** 主题方向枚举 */
     public enum Direction {
+        /** 上行 */
         UP("up"),
+        /** 下行 */
         DOWN("down"),
+        /** 状态 */
         STATUS("status"),
+        /** 回执 */
         REPLY("reply");
 
+        /** 方向段 */
         private final String segment;
 
         Direction(String segment) {
@@ -78,6 +85,12 @@ public record BhidMqttTopic(
         return requestId == null ? base : base + "/" + requestId;
     }
 
+    /**
+     * 解析 MQTT 主题为 BhidMqttTopic 对象
+     * 
+     * @param value MQTT 主题
+     * @return
+     */
     public static Optional<BhidMqttTopic> parse(String value) {
         if (value == null) {
             return Optional.empty();
