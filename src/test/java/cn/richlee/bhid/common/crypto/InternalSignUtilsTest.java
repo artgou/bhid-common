@@ -10,6 +10,13 @@ import java.nio.charset.StandardCharsets;
 import org.junit.jupiter.api.Test;
 
 class InternalSignUtilsTest {
+    @Test
+    void rejectsWhitespaceSecret() {
+        assertThrows(IllegalArgumentException.class,
+                () -> InternalSignUtils.sign("  ", "POST", "/", "1", "n", ""));
+        assertFalse(InternalSignUtils.verify("  ", "POST", "/", "1", "n", null, "x"));
+    }
+
 
     @Test
     void signsAndVerifiesConsistently() {

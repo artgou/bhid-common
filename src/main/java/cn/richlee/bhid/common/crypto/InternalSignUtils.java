@@ -70,7 +70,7 @@ public final class InternalSignUtils {
      */
     public static String sign(
             String secret, String method, String path, String timestamp, String nonce, byte[] body) {
-        if (secret == null || secret.isEmpty()) {
+        if (secret == null || secret.isBlank()) {
             throw new IllegalArgumentException("secret must not be blank");
         }
         String canonical = buildCanonicalString(method, path, timestamp, nonce, body);
@@ -108,7 +108,7 @@ public final class InternalSignUtils {
             String nonce,
             byte[] body,
             String providedSignature) {
-        if (secret == null || secret.isEmpty() || providedSignature == null || providedSignature.isBlank()) {
+        if (secret == null || secret.isBlank() || providedSignature == null || providedSignature.isBlank()) {
             return false;
         }
         String expected = sign(secret, method, path, timestamp, nonce, body);

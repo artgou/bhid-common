@@ -6,9 +6,9 @@ import java.util.Optional;
  * BHID EMQX 主题规范构建与解析器。
  *
  * <ul>
- *     <li>设备常规主题：{@code bhid/{tenantCode}/{up|down|status}/{productKey}/{deviceSn}}</li>
- *     <li>同步回执主题：{@code bhid/{tenantCode}/reply/{productKey}/{deviceSn}/{requestId}}</li>
- *     <li>Hub ➔ Socket 系统广播主题：{@code bhid/$sys/socket/event}</li>
+ * <li>设备常规主题：{@code bhid/{tenantCode}/{up|down|status}/{productKey}/{deviceSn}}</li>
+ * <li>同步回执主题：{@code bhid/{tenantCode}/reply/{productKey}/{deviceSn}/{requestId}}</li>
+ * <li>Hub ➔ Socket 系统广播主题：{@code bhid/$sys/socket/event}</li>
  * </ul>
  */
 public record BhidMqttTopic(
@@ -99,6 +99,19 @@ public record BhidMqttTopic(
         return Optional.empty();
     }
 
+    /**
+     * 是否是有效的主题段
+     * 
+     * <ul>
+     * <li>不能为空</li>
+     * <li>不能包含空格</li>
+     * <li>不能包含/、+、#</li>
+     * <li>不能包含ISO控制字符</li>
+     * </ul>
+     * 
+     * @param value
+     * @return
+     */
     public static boolean isSegment(String value) {
         return value != null
                 && !value.isBlank()

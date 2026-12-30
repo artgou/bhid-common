@@ -26,6 +26,9 @@ public class SyncAuthReqDTO {
     /** 所属租户编码（Socket 若已命中缓存可透传，Hub 仍以权威台账为准） */
     private String tenantCode;
 
+    /** Hub 根据设备台账填充，旧版请求可能缺失。 */
+    private Long tenantId;
+
     /** 协议段 */
     private String protocol;
 
